@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Registro de Jugadores";
+}
+@model programacion1_tarea1.Models.Jugador
+
+<div class="text-center">
+    <h1 class="display-4">FORMULARIO PARA NUEVOS JUGADORES LOL</h1>
+
+    <form asp-action="Index" asp-controller="Home" method="post">
+        <div class="form-group">
+            <label asp-for="Nombre">Nombre:</label>
+            <input asp-for="Nombre" type="text" class="form-control" placeholder="Ingrese su nombre" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Edad">Edad:</label>
+            <input asp-for="Edad" type="number" class="form-control" placeholder="Ingrese su edad" />
+            <span asp-validation-for="Edad" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="FrecuenciaDeJuego">Frecuencia de juego:</label>
+            <select asp-for="FrecuenciaDeJuego" class="form-control">
+                <option value="">--Seleccione una opción--</option>
+                <option value="Diario">Diario</option>
+                <option value="Semanal">Semanal</option>
+                <option value="Mensual">Mensual</option>
+            </select>
+            <span asp-validation-for="FrecuenciaDeJuego" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="AnosDeJuego">Tiempo jugando (en años):</label>
+            <input asp-for="AnosDeJuego" type="number" class="form-control" placeholder="Ingrese cuántos años lleva jugando" />
+            <span asp-validation-for="AnosDeJuego" class="text-danger"></span>
+        </div>
+        
+        <br />
+        <button type="submit" class="btn btn-primary">ENVIAR</button>
+    </form>
+    
+    <hr class="my-4" />
+    
+    @if (ViewBag.MensajeExito != null)
+    {
+        <div class="alert alert-success mt-4">
+            <h4>@ViewBag.MensajeExito</h4>
+        </div>
+    }
+</div>
